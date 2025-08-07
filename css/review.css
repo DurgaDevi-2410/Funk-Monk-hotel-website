@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=My+Soul&family=Roboto+Slab:wght@100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bitter:ital,wght@0,100..900;1,100..900&family=Caveat:wght@400..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=My+Soul&family=Roboto+Slab:wght@100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+      font-family: "Josefin Sans", sans-serif;
+
+}
+
+body {
+    width: 100%;
+    height: 100%;
+}
+
+nav {
+    font-family: "Josefin Sans", sans-serif;
+    background-color: #D2B48C;
+}
+
+.monk {
+    position: relative;
+    top: 18px;
+    right: 45px;
+}
+
+#head {
+    position: relative;
+    bottom: 10px;
+    font-size: 33px;
+    left: 20px;
+}
+
+#img {
+    position: relative;
+    left: 30px;
+}
+
+.home ul li a {
+    color: black;
+    position: relative;
+    right: 30px;
+    font-size: 20px;
+}
+
+#location {
+    position: relative;
+    left: 70px;
+
+}
+
+.address {
+    position: relative;
+    left: 70px;
+    top: 10px;
+}
+
+.caption {
+    position: relative;
+    bottom: 170px;
+    color: white;
+    font-family: "Josefin Sans", sans-serif;
+}
+
+#btn1 {
+    position: relative;
+    bottom: 140px;
+
+}
+
+
+
+/* feedback */
+
+
+.wrapper {
+  background: rgba(0, 0, 0, 0.3);         /* Semi-transparent black */
+  max-width: 350px;
+  margin: 50px auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  padding: 24px 18px;
+  text-align: center;
+  position: relative;
+  top: 100px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff; /* Make text white for contrast */
+}
+
+#FeedBack {
+  background: url(../images/back1.png) no-repeat center center fixed;
+    background-size: cover;
+
+    height: 100vh;
+    width: 100%;
+ 
+}
+
+
+#sub{
+
+    background-color: blue;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+/* review.css */
+body {
+  background: url('../images/hotel-bg.jpg') no-repeat center center/cover;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.wrapper {
+  background: rgba(0, 0, 0, 0.6); /* black glass */
+  backdrop-filter: blur(10px);
+  max-width: 350px;
+  margin: 100px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  padding: 24px 18px;
+  text-align: center;
+  color: #fff;
+}
+
+.wrapper h3 {
+  margin-top: 10px;
+  font-size: 24px;
+}
+
+.rating {
+  margin: 20px 0;
+  font-size: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.star {
+  color: #ddd;
+  transition: color 0.2s ease-in-out;
+}
+
+.star.active {
+  color: gold;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  resize: none;
+  margin-bottom: 15px;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}

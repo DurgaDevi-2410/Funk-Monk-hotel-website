@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funk Monk</title>
+  <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="../css/book.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container-fluid">
+      <div class="maindiv">
+        <img src="../images/logo.png" id="img" class="img-fluid" alt="" width="100" height="200">
+        <a class="navbar-brand fs-4" id="head" href="#"> Funk<span class="monk">Monk</span> </a>
+      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center home" id="navbarContent">
+        <ul class="navbar-nav ms-right ps-4">
+          <!-- <li class="nav-item mx-2">
+            <a class="nav-link " href="../html/customer.html">Home</a>
+          </li> -->
+           <li class="nav-item mx-2">
+                        <a class="nav-link " href="../html/customer.html">Home</a>
+                    </li>
+          <li class="nav-item mx-2"><a class="nav-link" href="../html/rooms.html">Rooms</a></li>
+          <li class="nav-item mx-2"><a class="nav-link" href="../html/book.html">Booking</a></li>
+          <li class="nav-item mx-2"><a class="nav-link" href="../html/history.html">Booking History</a></li>
+          <li class="nav-item mx-2"><a class="nav-link" href="../html/review.html">FeedBack</a></li>
+          
+              <li class="nav-item dropdown mx-2">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> Profile
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end p-3" style="min-width: 250px;" id="loyout">
+              <li><strong>Email:</strong><br><span id="dropdownEmail">Loading...</span></li>
+              <li class="mt-2"><strong>Password:</strong><br><span id="dropdownPassword">Loading...</span></li>
+              <li><hr class="dropdown-divider"></li>
+             <li><button class="btn btn-danger w-100" onclick="logout()">Logout</button></li>
+            </ul>
+          </li>
+        </ul>
+        <img src="../images/location.png" id="location" alt="Location" style="width: 30px; height: 30px;">
+        <p class="address">
+          123, Funk Monk Hotel, <br>K.K Nagar,<br> Madurai-09.
+        </p>
+      </div>
+    </div>
+  </nav>
+
+  <section class="book12">
+    <div class="container my-5 pt-5">
+      <h2 class="text-center mb-4">Book Your Stay</h2>
+      <form class="booking-form" id="bookingForm">
+        <p><strong>Room:</strong> <span id="room"></span></p>
+        <p><strong>Bed Type:</strong> <span id="bedType"></span></p>
+        <p><strong>Price:</strong> ₹<span id="price"></span> per night</p>
+
+        <!-- Hidden Room Rate -->
+        <input type="hidden" id="rate" />
+
+        <!-- Date and Time -->
+        <h5 class="form-section-title">Date and Time Selection</h5>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="checkin">Check-in Date</label>
+            <input type="date" id="checkin" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label for="checkout">Check-out Date</label>
+            <input type="date" id="checkout" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label for="nights">Number of Nights</label>
+            <input type="text" id="nights" class="form-control" readonly>
+          </div>
+        </div>
+
+        <!-- Guest Info -->
+        <h5 class="form-section-title">Guest Information</h5>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile" class="form-control" required>
+          </div>
+          <div class="col-md-3">
+            <label for="adults">Adults</label>
+            <input type="number" id="adults" class="form-control" min="1" required>
+          </div>
+          <div class="col-md-3">
+            <label for="children">Children</label>
+            <input type="number" id="children" class="form-control" min="0">
+          </div>
+          <div class="col-md-6">
+            <label for="idproof">Upload ID Proof (Optional)</label>
+            <input type="file" id="idproof" class="form-control">
+          </div>
+        </div>
+
+        <!-- Room and Price -->
+        <h5 class="form-section-title">Room Details and Price</h5>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="taxes">Taxes & Charges</label>
+            <input type="number" id="taxes" class="form-control" value="500" readonly>
+          </div>
+
+          <div class="col-md-6">
+            <label for="total">Total Cost (INR)</label>
+            <input type="text" id="total" class="form-control" readonly>
+          </div>
+        </div>
+
+        <!-- Meal Plan -->
+        <h5 class="form-section-title">Meal Plan Options</h5>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="meal" id="breakfast" value="0" checked>
+          <label class="form-check-label" for="breakfast">
+            Complimentary Breakfast (Free)
+          </label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="meal" id="halfboard" value="500">
+          <label class="form-check-label" for="halfboard">
+            Half Board (Breakfast + One Meal) - ₹500/person/night
+          </label>
+        </div>
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="radio" name="meal" id="fullboard" value="1000">
+          <label class="form-check-label" for="fullboard">
+            Full Board (Breakfast + Lunch + Dinner) - ₹1000/person/night
+          </label>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary">Calculate & Book</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    function getQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      const room = params.get("room") || "N/A";
+      const bedType = params.get("bedType") || "N/A";
+      const price = params.get("price") || "0";
+
+      document.getElementById("room").textContent = room;
+      document.getElementById("bedType").textContent = bedType;
+      document.getElementById("price").textContent = price;
+      document.getElementById("rate").value = price;
+    }
+
+    function calculateNights() {
+      const checkin = new Date(document.getElementById("checkin").value);
+      const checkout = new Date(document.getElementById("checkout").value);
+      const diff = (checkout - checkin) / (1000 * 60 * 60 * 24);
+      document.getElementById("nights").value = diff > 0 ? diff : 0;
+    }
+
+    function calculateTotal() {
+      const nights = parseInt(document.getElementById("nights").value) || 0;
+      const roomRate = parseFloat(document.getElementById("rate").value) || 0;
+      const adults = parseInt(document.getElementById("adults").value) || 0;
+      const taxes = parseFloat(document.getElementById("taxes").value) || 0;
+      const mealValue = document.querySelector('input[name="meal"]:checked')?.value || 0;
+      const mealCost = parseInt(mealValue) * adults * nights;
+
+      let subtotal = (roomRate * nights) + taxes + mealCost;
+
+      // const promoCode = document.getElementById("promo").value.trim().toLowerCase();
+      // if (promoCode === "summer25") {
+      //   subtotal *= 0.75; // Apply 25% discount
+      // }
+
+      document.getElementById("total").value = `₹${subtotal.toFixed(2)}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      getQueryParams();
+
+      document.getElementById("checkin").addEventListener("change", () => {
+        calculateNights();
+        calculateTotal();
+      });
+
+      document.getElementById("checkout").addEventListener("change", () => {
+        calculateNights();
+        calculateTotal();
+      });
+
+      document.getElementById("adults").addEventListener("input", calculateTotal);
+      // document.getElementById("promo").addEventListener("input", calculateTotal);
+      document.querySelectorAll('input[name="meal"]').forEach(el =>
+        el.addEventListener("change", calculateTotal)
+      );
+
+      document.getElementById("bookingForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        calculateTotal();
+        // alert("Booking Calculated! Total: " + document.getElementById("total").value);
+
+        // Collect all form data
+        const bookingData = {
+          room: document.getElementById("room").textContent,
+          bedType: document.getElementById("bedType").textContent,
+          price: document.getElementById("price").textContent,
+          checkin: document.getElementById("checkin").value,
+          checkout: document.getElementById("checkout").value,
+          nights: document.getElementById("nights").value,
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          mobile: document.getElementById("mobile").value,
+          adults: document.getElementById("adults").value,
+          children: document.getElementById("children").value,
+          mealPlan: document.querySelector('input[name="meal"]:checked').nextElementSibling.textContent,
+          total: document.getElementById("total").value,
+          timestamp: new Date().toLocaleString()
+        };
+
+        // Save to local storage (as array of bookings)
+        let allBookings = JSON.parse(localStorage.getItem("bookingHistory")) || [];
+        allBookings.push(bookingData);
+        localStorage.setItem("bookingHistory", JSON.stringify(allBookings));
+
+        // Optional alert and redirect
+        alert("Booking Successful!");
+        window.location.href = "../html/history.html"; // Make sure this file exists
+
+      });
+    });
+
+
+    const email = localStorage.getItem("currentUser");
+    const password = localStorage.getItem("currentPassword");
+
+    document.getElementById("dropdownEmail").innerText = email ?? "Not Logged In";
+    document.getElementById("dropdownPassword").innerText = password ?? "Not Available";
+
+    function logout() {
+      localStorage.removeItem("currentUser");
+      localStorage.removeItem("currentPassword");
+      window.location.href = "../html/login.html";
+    }
+  </script>
+</body>
+
+</html>

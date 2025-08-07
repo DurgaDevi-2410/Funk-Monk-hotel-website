@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=My+Soul&family=Roboto+Slab:wght@100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bitter:ital,wght@0,100..900;1,100..900&family=Caveat:wght@400..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=My+Soul&family=Roboto+Slab:wght@100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+      font-family: "Josefin Sans", sans-serif;
+
+}
+
+body {
+    width: 100%;
+    height: 100%;
+}
+
+nav {
+    font-family: "Josefin Sans", sans-serif;
+    background-color: #D2B48C;
+}
+
+.monk {
+    position: relative;
+    top: 18px;
+    right: 45px;
+}
+
+#head {
+    position: relative;
+    bottom: 10px;
+    font-size: 33px;
+    left: 20px;
+}
+
+#img {
+    position: relative;
+    left: 30px;
+}
+
+.home ul li a {
+    color: black;
+    position: relative;
+    right: 30px;
+    font-size: 20px;
+}
+
+#location {
+    position: relative;
+    left: 70px;
+
+}
+
+.address {
+    position: relative;
+    left: 70px;
+    top: 10px;
+}
+
+.caption {
+    position: relative;
+    bottom: 170px;
+    color: white;
+    font-family: "Josefin Sans", sans-serif;
+}
+
+#btn1 {
+    position: relative;
+    bottom: 140px;
+
+}
+
+
+
+strong {
+      color: #f38c06;
+    }
+
+    #room12 {
+      height: 500px;
+    }
+
+    .room-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 14px 22px -9px #bbcbd8;
+      overflow: hidden;
+      margin-bottom: 30px;
+      transition: transform 0.3s ease;
+      height: 520px;
+     
+    }
+
+    .room-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .room-img img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px 15px 0 0;
+    }
+
+    .room-content {
+      padding: 20px;
+    }
+
+    .room-title a {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      text-decoration: none;
+    }
+
+    .room-title a:hover {
+      color: #2196F3;
+    }
+
+    .room-description {
+      font-size: 14px;
+      color: #555;
+      margin: 10px 0 15px;
+    }
+
+    .read-more {
+      float: right;
+      font-size: 12px;
+      background: #2196F3;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 25px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .read-more:hover {
+      background: #1976d2;
+    }
+    #room12{
+      position: relative;
+      top: 100px;
+    }
+
+    .pick{
+      color: black;
+      font-size: 30px;
+      font-weight: 600;
+      text-align: center;
+      position: relative;
+      top: 130px;
+ 
+
+
+
+    }
